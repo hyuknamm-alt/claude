@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>숲의 거인 — 깨어남</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo",serif;color:#f4ead0}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+canvas{width:min(100vw,177.78vh);height:min(56.25vw,100vh);display:block;background:#000}
+#ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at center,rgba(10,18,22,.35),rgba(4,8,10,.82));text-align:center}
+#ui.end{background:rgba(0,0,0,.6)}
+#title{font-size:clamp(22px,4vw,46px);letter-spacing:.3em;text-indent:.3em;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+#stat{font-size:14px;opacity:.8;letter-spacing:.1em;min-height:1.2em}
+button{font:inherit;color:#f4ead0;background:rgba(244,234,208,.08);border:1px solid rgba(244,234,208,.55);padding:12px 34px;font-size:17px;letter-spacing:.2em;cursor:pointer;border-radius:2px}
+button:hover{background:rgba(244,234,208,.2)}
+#mute{border:none;background:none;font-size:13px;opacity:.7;padding:4px 10px;letter-spacing:.1em}
+#hint{position:fixed;bottom:10px;width:100%;text-align:center;font-size:11px;opacity:.4;letter-spacing:.1em}
+</style></head><body>
+<div id="wrap"><canvas id="c" width="1600" height="900"></canvas></div>
+<div id="ui"><div id="title">숲의 거인</div><div id="stat">준비 중…</div>
+<button id="play" style="display:none">▶ 상영 시작</button><button id="mute" style="display:none">소리 없이 보기</button><div id="hint">R 다시 보기 · F 전체 화면</div></div>
+<script>
