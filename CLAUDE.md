@@ -99,3 +99,6 @@
 
 - 카피 검사: `python3 .claude/skills/gyemong-cardnews/scripts/lint_copy.py <카피.json>`
 - 카드뉴스 템플릿: `.claude/skills/gyemong-cardnews/assets/cardnews-1080x1350.html`
+- 3자 시안: `/draft <계정> <유형> <원고>`. 설치와 구조는 `shared/orchestrator/README.md`
+- 폴더: `accounts/<계정>/00_brand ~ 07_published`, 공용은 `shared/`. 파일과 폴더 이름은 YYMMDD-주제슬러그
+- 승격 기록: `shared/metrics/promotion.csv`
