@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>계몽매거진 카드뉴스 템플릿 1080x1350</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --accent-start: #FF2E2E;
+    --accent-end: #7A0000;
+    --accent: linear-gradient(180deg, var(--accent-start) 0%, var(--accent-end) 100%);
+    --accent-h: linear-gradient(90deg, var(--accent-start) 0%, var(--accent-end) 100%);
+    --text: #F5F5F5;
+    --text-sub: #CCCCCC;
+    --serif: "Noto Serif KR", serif;
+    --sans: "Noto Sans KR", sans-serif;
+    --latin: "Montserrat", sans-serif;
+    --pad: 96px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #111; display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 0; }
+
+  .slide {
+    position: relative;
+    width: 1080px; height: 1350px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    padding: var(--pad);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+
+  /* 고정 상단 바: 영문 라벨 + 페이지 번호 (모든 장 같은 자리) */
+  .meta {
+    position: absolute; top: 72px; left: var(--pad); right: var(--pad);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--latin); font-weight: 600;
+    font-size: 22px; letter-spacing: 0.24em; color: var(--text-sub);
+  }
+
+  .grad { background: var(--accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .rule { height: 2px; background: var(--accent-h); }
+
+  /* 로고: 플랫 2D, 그림자/테두리 없음 */
+  .logo { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .logo .hanja { font-family: var(--serif); font-weight: 900; font-size: 64px; line-height: 1; letter-spacing: 0.04em; }
+  .logo .ko { font-family: var(--sans); font-weight: 500; font-size: 20px; letter-spacing: 0.2em; color: var(--text); }
+  .logo .en { font-family: var(--latin); font-weight: 500; font-size: 14px; letter-spacing: 0.32em; color: var(--text-sub); }
+
+  /* cover */
+  .cover { justify-content: center; align-items: center; text-align: center; }
+  .cover .big-num { font-family: var(--serif); font-weight: 900; font-size: 240px; line-height: 1; }
+  .cover .headline { margin-top: 48px; font-family: var(--serif); font-weight: 700; font-size: 68px; line-height: 1.3; word-break: keep-all; }
+  .cover .sub { margin-top: 36px; font-size: 30px; color: var(--text-sub); }
+  .cover .logo { position: absolute; bottom: 88px; left: 0; right: 0; }
+
+  /* body */
+  .body { padding-top: 220px; }
+  .body .subtitle { font-family: var(--serif); font-weight: 700; font-size: 60px; line-height: 1.3; word-break: keep-all; }
+  .body .rule { width: 120px; margin: 44px 0 72px; }
+  .body .num { font-family: var(--serif); font-weight: 900; font-size: 200px; line-height: 1; }
+  .body .num small { font-size: 72px; margin-left: 8px; }
+  .body .num-cap { margin-top: 20px; font-size: 26px; color: var(--text-sub); }
+  .body .text { margin-top: auto; font-size: 34px; line-height: 1.7; word-break: keep-all; }
+  .body .text p + p { margin-top: 12px; }
+  .source { margin-top: 48px; font-size: 20px; color: var(--text-sub); }
+
+  /* 2열 비교표 */
+  .compare { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 30px; }
+  .compare th { font-family: var(--latin); font-weight: 600; font-size: 20px; letter-spacing: 0.2em; color: var(--text-sub); text-align: left; padding-bottom: 20px; }
+  .compare td { padding: 22px 0; border-top: 1px solid #333; }
+  .compare td.v { font-family: var(--serif); font-weight: 700; font-size: 44px; }
+
+  /* 얇은 막대 그래프 */
+  .bars { display: flex; flex-direction: column; gap: 28px; margin-top: 8px; }
+  .bar-row { display: grid; grid-template-columns: 200px 1fr 160px; align-items: center; gap: 24px; font-size: 26px; }
+  .bar-track { height: 6px; background: #222; }
+  .bar-fill { height: 100%; background: var(--accent-h); }
+  .bar-row .val { font-family: var(--serif); font-weight: 700; font-size: 34px; text-align: right; }
+
+  /* outro */
+  .outro { padding-top: 260px; }
+  .outro .label { font-family: var(--serif); font-weight: 700; font-size: 44px; }
+  .outro .rule { width: 120px; margin: 36px 0 56px; }
+  .outro .text { font-size: 36px; line-height: 1.75; word-break: keep-all; }
+  .outro .text p + p { margin-top: 16px; }
+  .outro .logo { margin-top: auto; }
+</style>
+</head>
+<body>
+
+<!-- 01 cover: 대괄호 안은 원고에서 가져온 값으로 바꾼다 -->
+<section class="slide cover">
+  <div class="meta"><span>[CATEGORY]</span><span>01/08</span></div>
+  <div class="big-num grad">[숫자]</div>
+  <h1 class="headline">[20자 이내 질문형 헤드라인]</h1>
+  <p class="sub">[1줄 부제]</p>
+  <div class="logo">
+    <div class="hanja grad">啓蒙</div>
+    <div class="ko">계몽매거진</div>
+    <div class="en">GYEMONG MAGAZINE</div>
+  </div>
+</section>
+
+<!-- 02 body: 강조 숫자형 -->
+<section class="slide body">
+  <div class="meta"><span>[CATEGORY]</span><span>02/08</span></div>
+  <h2 class="subtitle">[15자 이내 명사 소제목]</h2>
+  <div class="rule"></div>
+  <div class="num grad">[숫자]<small>[단위]</small></div>
+  <p class="num-cap">[숫자 기준 날짜와 비교 기준]</p>
+  <div class="text">
+    <p>[60자 이내 본문 문장 1]</p>
+    <p>[60자 이내 본문 문장 2]</p>
+  </div>
+  <p class="source">출처 [원고에 있는 출처]</p>
+</section>
+
+<!-- 03 body: 2열 비교표형 -->
+<section class="slide body">
+  <div class="meta"><span>[CATEGORY]</span><span>03/08</span></div>
+  <h2 class="subtitle">[15자 이내 명사 소제목]</h2>
+  <div class="rule"></div>
+  <table class="compare">
+    <tr><th>[BEFORE]</th><th>[AFTER]</th></tr>
+    <tr><td class="v">[값 A]</td><td class="v grad">[값 B]</td></tr>
+    <tr><td>[항목 설명 A]</td><td>[항목 설명 B]</td></tr>
+  </table>
+  <div class="text">
+    <p>[60자 이내 본문 문장]</p>
+  </div>
+  <p class="source">출처 [원고에 있는 출처]</p>
+</section>
+
+<!-- 04 body: 얇은 막대 그래프형 (width %는 원고 수치 비율로 계산) -->
+<section class="slide body">
+  <div class="meta"><span>[CATEGORY]</span><span>04/08</span></div>
+  <h2 class="subtitle">[15자 이내 명사 소제목]</h2>
+  <div class="rule"></div>
+  <div class="bars">
+    <div class="bar-row"><span>[항목 1]</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val grad">[값]</span></div>
+    <div class="bar-row"><span>[항목 2]</span><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><span class="val">[값]</span></div>
+    <div class="bar-row"><span>[항목 3]</span><div class="bar-track"><div class="bar-fill" style="width:35%"></div></div><span class="val">[값]</span></div>
+  </div>
+  <div class="text">
+    <p>[60자 이내 본문 문장]</p>
+  </div>
+  <p class="source">출처 [원고에 있는 출처]</p>
+</section>
+
+<!-- 08 outro -->
+<section class="slide outro">
+  <div class="meta"><span>[CATEGORY]</span><span>08/08</span></div>
+  <div class="label">한줄 코멘트</div>
+  <div class="rule"></div>
+  <div class="text">
+    <p>[결론 문장]</p>
+    <p>[지켜볼 날짜와 숫자 문장]</p>
+  </div>
+  <div class="logo">
+    <div class="hanja grad">啓蒙</div>
+    <div class="ko">계몽매거진</div>
+    <div class="en">GYEMONG MAGAZINE</div>
+  </div>
+</section>
+
+</body>
+</html>
