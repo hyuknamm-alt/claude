@@ -13,6 +13,7 @@ import argparse
 import concurrent.futures as cf
 import html
 import json
+import os
 import random
 import re
 import shutil
@@ -51,6 +52,10 @@ def build_cmd(name, outfile):
             cmd += ["-m", model]
     else:
         raise ValueError(name)
+    # 윈도우에서는 npm 전역 설치가 codex.cmd 같은 이름이라 실제 경로로 바꿔 준다
+    exe = shutil.which(cmd[0])
+    if exe:
+        cmd[0] = exe
     return cmd
 
 
@@ -61,7 +66,7 @@ def call(name, prompt, timeout):
         cmd = build_cmd(name, outfile)
         t0 = time.time()
         p = subprocess.run(cmd, input=prompt, capture_output=True, text=True,
-                           timeout=timeout, cwd=td)
+                           encoding="utf-8", errors="replace", timeout=timeout, cwd=td)
         took = time.time() - t0
         if p.returncode != 0:
             raise RuntimeError(f"{name} 종료 코드 {p.returncode}: {p.stderr.strip()[:400]}")
@@ -176,7 +181,8 @@ def stage_lint(args, drafts, log):
         if args.type == "carousel":
             with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
                 json.dump(d["draft"], f, ensure_ascii=False)
-            p = subprocess.run([sys.executable, str(LINT), f.name], capture_output=True, text=True)
+            p = subprocess.run([sys.executable, str(LINT), f.name], capture_output=True, text=True,
+                               encoding="utf-8", errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
             Path(f.name).unlink()
             lines = [l[3:] for l in p.stdout.splitlines() if l.startswith(" - ")]
             if p.returncode not in (0, 1):
@@ -311,6 +317,11 @@ def cmd_draft(args):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):  # 윈도우 콘솔 한글 출력
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check", help="세 CLI 설치와 로그인 확인")

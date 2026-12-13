@@ -45,3 +45,8 @@
 - 코덱스는 읽기 전용 샌드박스, 제미나이는 plan(읽기 전용) 모드로 부른다. 시안 작성 중에 파일을 고치지 않는다.
 - 각 모델은 임시 폴더에서 실행되므로 저장소 파일을 읽지 않는다. 필요한 규칙은 --context로 지시서에 붙여 보낸다.
 - 웹 채팅 화면을 자동 클릭하는 방식은 쓰지 않는다(약관 위반 소지).
+
+## 5. 윈도우
+
+- 파이썬은 python 대신 py 명령으로 부를 수 있다: py shared\orchestrator\orchestrate.py check
+- npm 전역 설치 폴더(npm config get prefix)가 PATH에 있어야 codex, gemini, claude 명령을 찾는다.
